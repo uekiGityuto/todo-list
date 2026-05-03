@@ -67,3 +67,6 @@ skills-lock.json
 .playwright-mcp/
 e2e/.auth/
 test-results/
+
+# coverage
+coverage/

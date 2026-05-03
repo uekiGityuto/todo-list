@@ -11,6 +11,8 @@
     "check:web-conventions": "node scripts/check-web-conventions.mjs",
     "pretest": "pnpm sync-env",
     "test": "pnpm -r test",
+    "pretest:coverage": "pnpm sync-env",
+    "test:coverage": "pnpm -r test:coverage",
     "test:e2e": "env -u NO_COLOR playwright test",
     "test:e2e:headed": "env -u NO_COLOR playwright test --headed",
     "predb:setup": "pnpm sync-env",
