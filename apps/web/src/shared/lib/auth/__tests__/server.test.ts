@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { signOutServerSession } from "@/shared/lib/auth/server";
 
 describe("signOutServerSession", () => {
-  const fetchSpy = vi.fn();
+  const fetchSpy = vi.fn<typeof fetch>();
 
   beforeEach(() => {
     fetchSpy.mockReset();
@@ -27,7 +27,11 @@ describe("signOutServerSession", () => {
     await signOutServerSession(request);
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
-    const init = fetchSpy.mock.calls[0]![1] as RequestInit;
+    const firstCall = fetchSpy.mock.calls[0];
+    if (!firstCall?.[1]) {
+      throw new Error("fetch init is required");
+    }
+    const init = firstCall[1];
     const headers = new Headers(init.headers);
     expect(headers.get("origin")).toBe("https://app.example.com");
     expect(headers.get("cookie")).toBe("better-auth.session_token=abc");
@@ -47,7 +51,11 @@ describe("signOutServerSession", () => {
 
     await signOutServerSession(request);
 
-    const init = fetchSpy.mock.calls[0]![1] as RequestInit;
+    const firstCall = fetchSpy.mock.calls[0];
+    if (!firstCall?.[1]) {
+      throw new Error("fetch init is required");
+    }
+    const init = firstCall[1];
     const headers = new Headers(init.headers);
     expect(headers.get("origin")).toBe("https://other.example.com");
   });

@@ -15,8 +15,13 @@
   "ignorePatterns": ["src/shared/ui/primitives/**", "storybook-static/**"],
   "rules": {
     "react-hooks/exhaustive-deps": "warn",
+    "react/no-danger": "error",
+    "typescript/ban-ts-comment": "error",
     "typescript/no-deprecated": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
     "typescript/switch-exhaustiveness-check": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
     "react/no-multi-comp": "error",
     "no-restricted-imports": [
       "error",

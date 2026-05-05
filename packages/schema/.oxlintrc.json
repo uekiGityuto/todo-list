@@ -5,6 +5,10 @@
     "correctness": "error"
   },
   "rules": {
-    "typescript/no-deprecated": "error"
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-deprecated": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "unicorn/no-abusive-eslint-disable": "error"
   }
 }
