@@ -62,7 +62,7 @@ function extractSessionCookie(res: Response): string {
     );
   }
   // Cookie 名=値 部分のみを取り出す
-  return sessionCookie.split(";")[0]!;
+  return sessionCookie.split(";")[0];
 }
 
 describe("Better Auth - 攻撃シナリオ", () => {

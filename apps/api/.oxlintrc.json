@@ -5,8 +5,12 @@
     "correctness": "error"
   },
   "rules": {
+    "typescript/ban-ts-comment": "error",
     "typescript/no-deprecated": "error",
-    "typescript/switch-exhaustiveness-check": "error"
+    "typescript/no-explicit-any": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "unicorn/no-abusive-eslint-disable": "error"
   },
   "overrides": [
     {
