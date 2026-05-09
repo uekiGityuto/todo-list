@@ -9,18 +9,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+      - name: Detect build-related changes
+        id: build_changes
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed_files="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
+          echo "Changed files:"
+          echo "$changed_files"
+
+          if echo "$changed_files" | grep -Eq '^(apps/|packages/|e2e/|scripts/|package\.json$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|tsconfig.*\.json$|next-env\.d\.ts$|biome\.json$|compose\.yaml$|playwright\.config\.ts$|lefthook\.yml$|mise\.toml$|\.npmrc$|\.github/workflows/ci\.yml$)'; then
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Skip build
+        if: steps.build_changes.outputs.should_build != 'true'
+        run: echo "No build-related changes detected. Skipping build steps."
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        if: steps.build_changes.outputs.should_build == 'true'
         with:
           version: 10
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.build_changes.outputs.should_build == 'true'
         with:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+        if: steps.build_changes.outputs.should_build == 'true'
       - run: pnpm --filter @todo-list/api db:generate
+        if: steps.build_changes.outputs.should_build == 'true'
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
       - run: pnpm build
+        if: steps.build_changes.outputs.should_build == 'true'
 
   audit:
     runs-on: ubuntu-latest
